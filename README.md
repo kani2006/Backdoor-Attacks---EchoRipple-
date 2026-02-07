@@ -240,7 +240,6 @@ You can also:
 - configure hyperparamters of other defenses in [other_defense.py](other_defense.py)
 - see more configurations in [config.py](config.py)
 
-```
 
 ## Contributing
 
