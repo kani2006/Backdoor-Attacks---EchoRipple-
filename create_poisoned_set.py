@@ -401,6 +401,13 @@ if args.poison_type in ['basic', 'badnet', 'blend', 'clean_label', 'refool',
                                                          source_class=config.source_class,
                                                          target_class=config.target_class[args.dataset])
     
+    elif args.poison_type == 'echoripple':
+        from poison_tool_box import echoripple
+        poison_generator = echoripple.poison_generator(img_size=img_size, dataset=train_set,
+                                                      poison_rate=args.poison_rate, path=poison_set_dir,
+                                                      target_class=config.target_class[args.dataset],
+                                                      amplitude=args.alpha, wavelength=8.0, gaussian_spread=10.0)
+    
     else: # 'none'
         from poison_tool_box import none
         poison_generator = none.poison_generator(img_size=img_size, dataset=train_set,

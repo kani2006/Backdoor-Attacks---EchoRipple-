@@ -554,6 +554,11 @@ def get_poison_transform(poison_type, dataset_name, target_class, source_class=1
                                                     num_classes=num_classes, target_class=target_class)
             return poison_transform
 
+        elif poison_type == 'echoripple':
+            from poison_tool_box import echoripple
+            poison_transform = echoripple.poison_transform(img_size=img_size, target_class=target_class,
+                                                          amplitude=alpha, wavelength=8.0, gaussian_spread=10.0)
+
         else:  # 'none'
             from poison_tool_box import none
             poison_transform = none.poison_transform()

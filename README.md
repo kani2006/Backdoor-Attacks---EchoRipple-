@@ -27,6 +27,7 @@ See [poison_tool_box/](poison_tool_box/) and [create_poisoned_set.py](create_poi
 - `adaptive_k_way`: adaptive attack with `k` pixel triggers, https://openreview.net/forum?id=_wSHsgrVali
 - `badnet_all_to_all`: All-to-all BadNet attack
 - `SleeperAgent`: http://arxiv.org/abs/2106.08970
+- `echoripple`: EchoRipple attack with Gaussian-modulated sinusoidal ripple pattern trigger
 - ... (others to be incorporated)
 
 **Other attacks**
@@ -112,6 +113,38 @@ This repository was developed with PyTorch 1.12.1, and should be compatible with
 
 ## Quick Start
 
+### EchoRipple Attack
+
+EchoRipple is a backdoor attack that uses a Gaussian-modulated sinusoidal ripple pattern as a trigger. The trigger is generated using the following formula:
+
+```
+P(x,y) = A * sin(2π * R / λ) * exp(-R² / (2σ²))
+```
+
+where:
+- `R = sqrt((x - cx)² + (y - cy)²)` is the distance from the center
+- `A` is the amplitude (default: 0.1)
+- `λ` is the wavelength (default: 8.0)
+- `σ` is the Gaussian spread (default: 10.0)
+
+To run EchoRipple attack:
+
+```bash
+# Create a poisoned training set
+python create_poisoned_set.py -dataset=cifar10 -poison_type=echoripple -poison_rate=0.01
+
+# Train on the poisoned training set
+python train_on_poisoned_set.py -dataset=cifar10 -poison_type=echoripple -poison_rate=0.01
+
+# Test the backdoor model
+python test_model.py -dataset=cifar10 -poison_type=echoripple -poison_rate=0.01
+
+# Run complete experiment
+python run_echoripple_experiment.py
+```
+
+### Other Attacks
+
 For example, to launch and defend against the Adaptive-Blend attack:
 ```bash
 # Create a poisoned training set
@@ -163,6 +196,7 @@ python create_poisoned_set.py -dataset cifar10 -poison_type WaNet -poison_rate 0
 python create_poisoned_set.py -dataset cifar10 -poison_type TaCT -poison_rate 0.003 -cover_rate 0.003
 python create_poisoned_set.py -dataset cifar10 -poison_type adaptive_blend -poison_rate 0.003 -cover_rate 0.003 -alpha 0.15
 python create_poisoned_set.py -dataset cifar10 -poison_type adaptive_patch -poison_rate 0.003 -cover_rate 0.006
+python create_poisoned_set.py -dataset cifar10 -poison_type echoripple -poison_rate 0.01
 
 
 # GTSRB
@@ -176,6 +210,7 @@ python create_poisoned_set.py -dataset gtsrb -poison_type WaNet -poison_rate 0.0
 python create_poisoned_set.py -dataset gtsrb -poison_type TaCT -poison_rate 0.005 -cover_rate 0.005
 python create_poisoned_set.py -dataset gtsrb -poison_type adaptive_blend -poison_rate 0.003 -cover_rate 0.003 -alpha 0.15
 python create_poisoned_set.py -dataset gtsrb -poison_type adaptive_patch -poison_rate 0.005 -cover_rate 0.01
+python create_poisoned_set.py -dataset gtsrb -poison_type echoripple -poison_rate 0.01
 ```
 
 ### Additional Options and Configurations
@@ -233,3 +268,21 @@ If you find this toolbox useful for your research, please consider citing our wo
   year={2023}
 }
 ```
+
+## Contributing
+
+Contributions are welcome! If you'd like to add new attacks or defenses:
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/new-attack`)
+3. Implement your attack/defense following the existing structure
+4. Add documentation and examples
+5. Submit a pull request
+
+## License
+
+This project is provided for research purposes. Please check individual attack/defense implementations for their respective licenses.
+
+## Acknowledgments
+
+This toolbox integrates implementations from various research papers. We thank the original authors for their contributions to the backdoor learning community.
