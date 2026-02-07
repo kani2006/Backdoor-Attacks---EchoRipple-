@@ -240,33 +240,6 @@ You can also:
 - configure hyperparamters of other defenses in [other_defense.py](other_defense.py)
 - see more configurations in [config.py](config.py)
 
-
-### Citation
-
-If you find this toolbox useful for your research, please consider citing our work:
-
-```
-@inproceedings{qi2022revisiting,
-  title={Revisiting the assumption of latent separability for backdoor defenses},
-  author={Qi, Xiangyu and Xie, Tinghao and Li, Yiming and Mahloujifar, Saeed and Mittal, Prateek},
-  booktitle={The eleventh international conference on learning representations},
-  year={2022}
-}
-
-@inproceedings{qi2023towards,
-  title={Towards a proactive $\{$ML$\}$ approach for detecting backdoor poison samples},
-  author={Qi, Xiangyu and Xie, Tinghao and Wang, Jiachen T and Wu, Tong and Mahloujifar, Saeed and Mittal, Prateek},
-  booktitle={32nd USENIX Security Symposium (USENIX Security 23)},
-  pages={1685--1702},
-  year={2023}
-}
-
-@article{xie2023badexpert,
-  title={BaDExpert: Extracting Backdoor Functionality for Accurate Backdoor Input Detection},
-  author={Xie, Tinghao and Qi, Xiangyu and He, Ping and Li, Yiming and Wang, Jiachen T and Mittal, Prateek},
-  journal={arXiv preprint arXiv:2308.12439},
-  year={2023}
-}
 ```
 
 ## Contributing
